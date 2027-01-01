@@ -1,0 +1,785 @@
+.finale {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-top: clamp(8.5rem, 13vw, 11.5rem);
+  padding-bottom: 0;
+  color: #fff5f2;
+  background:
+    radial-gradient(75% 46% at 50% 6%, rgba(168, 78, 134, 0.48) 0%, rgba(168, 78, 134, 0) 62%),
+    radial-gradient(65% 44% at 8% 76%, rgba(103, 72, 178, 0.38) 0%, rgba(103, 72, 178, 0) 66%),
+    radial-gradient(60% 40% at 94% 66%, rgba(198, 82, 122, 0.3) 0%, rgba(198, 82, 122, 0) 64%),
+    linear-gradient(180deg, #261231 0%, #1d0f2b 34%, #170c24 66%, #110818 100%);
+}
+
+/* Soft dusk bridge from the light wishes section into the plum night. */
+.finale__dusk {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  height: clamp(90px, 11vw, 150px);
+  background: linear-gradient(
+    180deg,
+    #ffeef3 0%,
+    rgba(252, 226, 236, 0.72) 22%,
+    rgba(240, 196, 222, 0.26) 56%,
+    rgba(240, 196, 222, 0) 100%
+  );
+  pointer-events: none;
+}
+
+.finale__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.finale__aurora {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(92px);
+  opacity: 0.34;
+}
+
+.finale__aurora--rose {
+  top: -12%;
+  left: 16%;
+  width: 46vw;
+  height: 46vw;
+  background: #b13a78;
+}
+
+.finale__aurora--lilac {
+  right: -12%;
+  bottom: 6%;
+  width: 44vw;
+  height: 44vw;
+  background: #5b3dc0;
+  opacity: 0.28;
+}
+
+.finale__star {
+  position: absolute;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+  animation: finaleTwinkle var(--dur, 3s) ease-in-out var(--delay, 0s) infinite alternate;
+}
+
+.finale__star--warm {
+  background: #ffe6c2;
+  box-shadow: 0 0 9px rgba(255, 226, 190, 0.85);
+}
+
+.finale__hills {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: clamp(170px, 24vw, 320px);
+  opacity: 0.92;
+}
+
+.finale__hills svg {
+  width: 100%;
+  height: 100%;
+}
+
+.finale__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.finale__eyebrow {
+  margin-bottom: 1.1rem;
+}
+
+.finale__lead {
+  max-width: 620px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.24rem, 2.1vw, 1.64rem);
+  line-height: 1.35;
+  letter-spacing: 0.005em;
+  color: rgba(255, 226, 233, 0.88);
+  text-wrap: balance;
+}
+
+/* Heart stage -------------------------------------------------------- */
+.finale__heart-stage {
+  position: relative;
+  width: clamp(280px, 56vw, 460px);
+  aspect-ratio: 420 / 380;
+  margin-top: clamp(0.4rem, 1.4vw, 1rem);
+  font-size: clamp(112px, 22vw, 176px);
+  line-height: 0;
+  overflow: visible;
+}
+
+.finale__aura {
+  position: absolute;
+  top: 47%;
+  left: 50%;
+  width: 122%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 128, 168, 0.58) 0%,
+    rgba(226, 112, 160, 0.28) 38%,
+    rgba(160, 90, 210, 0.1) 60%,
+    transparent 72%
+  );
+  filter: blur(26px);
+  opacity: 0.86;
+  animation: finaleAura 5.4s ease-in-out infinite;
+  transition: opacity 0.6s ease;
+  pointer-events: none;
+}
+
+.finale__heart-stage.is-hugged .finale__aura {
+  opacity: 1;
+  animation-duration: 3.4s;
+}
+
+.finale__ring {
+  position: absolute;
+  top: 47%;
+  left: 50%;
+  width: 82%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 170, 198, 0.5);
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  animation: finaleRing 4.6s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+  pointer-events: none;
+}
+
+.finale__ring--2 {
+  animation-delay: -1.55s;
+}
+
+.finale__ring--3 {
+  animation-delay: -3.1s;
+}
+
+.finale__heart-stage.is-hugged .finale__ring {
+  border-color: rgba(255, 196, 216, 0.72);
+  animation-duration: 3.3s;
+}
+
+.finale__orbit-heart {
+  position: absolute;
+  top: 47%;
+  left: 50%;
+  width: var(--size, 16px);
+  height: var(--size, 16px);
+  opacity: var(--opacity, 0.9);
+  filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.35));
+  transform: translate(-50%, -50%) rotate(var(--a)) translateX(var(--r)) rotate(var(--a-neg))
+    scale(var(--scale, 1));
+  animation: orbitHug var(--dur, 22s) linear var(--delay, 0s) infinite;
+  pointer-events: none;
+}
+
+.finale__orbit-heart svg {
+  width: 100%;
+  height: 100%;
+}
+
+.finale__spark {
+  position: absolute;
+  z-index: 3;
+  color: #ffe4ec;
+  filter: drop-shadow(0 0 8px rgba(255, 190, 215, 0.9));
+  animation: finaleSpark var(--dur, 4s) ease-in-out var(--delay, 0s) infinite alternate;
+  pointer-events: none;
+}
+
+.finale__heart {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  transform-origin: 50% 56%;
+  filter: drop-shadow(0 30px 44px rgba(16, 4, 24, 0.55))
+    drop-shadow(0 0 42px rgba(255, 110, 154, 0.46));
+  animation: finaleHeartBeat 3.7s ease-in-out infinite;
+  transition: filter 0.6s ease;
+}
+
+.finale__heart-stage.is-hugged .finale__heart {
+  filter: drop-shadow(0 30px 48px rgba(16, 4, 24, 0.55))
+    drop-shadow(0 0 66px rgba(255, 128, 170, 0.72));
+}
+
+.finale__heart-stage.is-celebrating .finale__heart {
+  animation: finaleHeartHug 1.4s var(--ease-out) both;
+}
+
+/* Final words -------------------------------------------------------- */
+.finale__title {
+  max-width: 960px;
+  margin-top: clamp(0.3rem, 1.2vw, 0.8rem);
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.35rem, 5.4vw, 4.6rem);
+  line-height: 1.05;
+  letter-spacing: -0.022em;
+  color: #fff8f5;
+  text-wrap: balance;
+  text-shadow: 0 10px 40px rgba(10, 3, 18, 0.5);
+}
+
+.finale__title em {
+  font-style: italic;
+  font-weight: 500;
+  color: #ffb6ca;
+}
+
+.finale__love {
+  margin-top: clamp(0.9rem, 2vw, 1.4rem);
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: clamp(2.5rem, 5.6vw, 4.6rem);
+  line-height: 1.12;
+  color: #ffc4d4;
+  text-shadow:
+    0 0 34px rgba(255, 120, 160, 0.5),
+    0 6px 24px rgba(8, 2, 14, 0.5);
+  text-wrap: balance;
+}
+
+/* Hug button + revealed message ------------------------------------- */
+.finale__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  margin-top: clamp(1.7rem, 3.4vw, 2.5rem);
+}
+
+.finale__hug {
+  gap: 0.7rem;
+  min-height: 62px;
+  padding: 1.05rem 2.3rem;
+  font-size: clamp(0.94rem, 1.2vw, 1.04rem);
+  color: #4a1530;
+  background: linear-gradient(135deg, #ffe6ec 0%, #ffadc2 42%, #ee7b9b 100%);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow:
+    0 22px 48px -16px rgba(255, 116, 158, 0.62),
+    0 0 0 6px rgba(255, 170, 198, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  animation: hugGlow 3.2s ease-in-out infinite;
+}
+
+.finale__hug:hover {
+  transform: translateY(-4px) scale(1.03);
+  box-shadow:
+    0 28px 56px -16px rgba(255, 116, 158, 0.72),
+    0 0 0 9px rgba(255, 170, 198, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.finale__hug:active {
+  transform: translateY(0) scale(0.97);
+}
+
+.finale__hug:focus-visible {
+  outline: 2px solid #ffe6ec;
+  outline-offset: 5px;
+}
+
+.finale__hug-face {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 1.36em;
+  height: 1.36em;
+  flex: none;
+}
+
+.finale__hug-face svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 2px 3px rgba(120, 55, 20, 0.3));
+}
+
+/* The real emoji character stays in the DOM (hidden) so the button text is exact. */
+.finale__hug-face-char {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.finale__hug-heart {
+  width: 17px;
+  height: 17px;
+  color: #b33058;
+}
+
+.finale__hug:hover .finale__hug-heart {
+  animation: hugHeart 0.8s var(--ease-spring);
+}
+
+.finale__hug:hover .finale__hug-face {
+  animation: hugFaceWiggle 0.8s var(--ease-spring);
+}
+
+.finale__message-slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: clamp(82px, 8.5vw, 102px);
+  margin-top: 0.35rem;
+}
+
+.finale__message {
+  display: inline-block;
+  max-width: min(640px, 100%);
+  padding: 0.78rem 1.55rem;
+  border-radius: 22px;
+  background: rgba(255, 226, 235, 0.1);
+  border: 1px solid rgba(255, 185, 208, 0.36);
+  box-shadow:
+    0 16px 38px -20px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-family: var(--font-hand);
+  font-size: clamp(1.34rem, 2.25vw, 1.8rem);
+  font-weight: 500;
+  line-height: 1.28;
+  color: #fff1f4;
+  text-wrap: balance;
+  animation: hugMessageIn 0.75s var(--ease-spring) both;
+}
+
+/* Footer ------------------------------------------------------------- */
+.site-footer {
+  position: relative;
+  z-index: 2;
+  margin-top: clamp(4.2rem, 8vw, 7rem);
+}
+
+.site-footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 200, 220, 0.28), transparent);
+}
+
+.site-footer__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.3rem 2rem;
+  padding-top: clamp(1.6rem, 3vw, 2.2rem);
+  padding-bottom: calc(clamp(5.4rem, 8vw, 6rem) + env(safe-area-inset-bottom, 0px));
+}
+
+.site-footer__brand {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  text-align: left;
+}
+
+.site-footer__script {
+  font-family: var(--font-script);
+  font-size: clamp(1.7rem, 2.4vw, 2.05rem);
+  line-height: 1.1;
+  color: #ffd0dc;
+}
+
+.site-footer__meta {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: rgba(255, 226, 234, 0.6);
+}
+
+.site-footer__top {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 0.65rem 0.5rem 1.05rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.07);
+  color: #fff3f0;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  transition:
+    transform 0.35s var(--ease-spring),
+    background 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.site-footer__top:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.34);
+}
+
+.site-footer__top:focus-visible {
+  outline: 2px solid #ffe6ec;
+  outline-offset: 4px;
+}
+
+.site-footer__top-icon {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(255, 159, 187, 0.22);
+  color: #ffc6d6;
+}
+
+.site-footer__top-icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* Heart shower (portaled to <body>) --------------------------------- */
+.heart-shower {
+  position: fixed;
+  inset: 0;
+  z-index: 320;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.heart-shower__flash {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgba(255, 226, 235, 0.92) 0%,
+    rgba(255, 164, 194, 0.38) 30%,
+    rgba(255, 164, 194, 0) 62%
+  );
+  animation: showerFlash 1.15s ease-out both;
+}
+
+.heart-shower__ring {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 206, 220, 0.85);
+  box-shadow: 0 0 30px rgba(255, 140, 176, 0.6);
+  transform: translate(-50%, -50%);
+  animation: showerRing 1.25s cubic-bezier(0.2, 0.6, 0.3, 1) both;
+}
+
+.heart-shower__heart {
+  position: absolute;
+  bottom: -80px;
+  width: var(--size, 20px);
+  height: var(--size, 20px);
+  filter: drop-shadow(0 6px 12px rgba(60, 14, 40, 0.32));
+  animation: showerRise var(--dur, 3s) cubic-bezier(0.25, 0.6, 0.35, 1) var(--delay, 0s) both;
+}
+
+.heart-shower__heart svg {
+  width: 100%;
+  height: 100%;
+}
+
+.heart-shower__heart--halo {
+  filter: drop-shadow(0 0 10px rgba(255, 190, 214, 0.9))
+    drop-shadow(0 6px 12px rgba(60, 14, 40, 0.28));
+}
+
+/* Keyframes ---------------------------------------------------------- */
+@keyframes finaleTwinkle {
+  from {
+    opacity: 0.25;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 0.95;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes finaleAura {
+  0%,
+  100% {
+    opacity: 0.75;
+    transform: translate(-50%, -50%) scale(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.06);
+  }
+}
+
+@keyframes finaleRing {
+  0% {
+    transform: translate(-50%, -50%) scale(0.52);
+    opacity: 0;
+  }
+  16% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.42);
+    opacity: 0;
+  }
+}
+
+@keyframes orbitHug {
+  from {
+    transform: translate(-50%, -50%) rotate(var(--a)) translateX(var(--r))
+      rotate(var(--a-neg)) scale(var(--scale, 1));
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(var(--a-end)) translateX(var(--r))
+      rotate(var(--a-neg-end)) scale(var(--scale, 1));
+  }
+}
+
+@keyframes finaleSpark {
+  from {
+    opacity: 0.25;
+    transform: scale(0.7) rotate(0deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.15) rotate(20deg);
+  }
+}
+
+@keyframes finaleHeartBeat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  12% {
+    transform: scale(1.045);
+  }
+  24% {
+    transform: scale(1);
+  }
+  36% {
+    transform: scale(1.032);
+  }
+  52% {
+    transform: scale(1);
+  }
+}
+
+@keyframes finaleHeartHug {
+  0% {
+    transform: scale(1);
+  }
+  16% {
+    transform: scale(1.2) rotate(-4deg);
+  }
+  34% {
+    transform: scale(0.95) rotate(3deg);
+  }
+  52% {
+    transform: scale(1.14) rotate(-2deg);
+  }
+  70% {
+    transform: scale(0.99) rotate(1deg);
+  }
+  86% {
+    transform: scale(1.07) rotate(0deg);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes hugGlow {
+  0%,
+  100% {
+    box-shadow:
+      0 22px 48px -16px rgba(255, 116, 158, 0.62),
+      0 0 0 6px rgba(255, 170, 198, 0.1),
+      inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  }
+  50% {
+    box-shadow:
+      0 26px 54px -16px rgba(255, 116, 158, 0.7),
+      0 0 0 11px rgba(255, 170, 198, 0.15),
+      inset 0 1px 0 rgba(255, 255, 255, 0.78);
+  }
+}
+
+@keyframes hugHeart {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.45) rotate(-12deg);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes hugFaceWiggle {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  30% {
+    transform: rotate(-9deg) scale(1.12);
+  }
+  60% {
+    transform: rotate(7deg) scale(1.08);
+  }
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+@keyframes hugMessageIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.86);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes showerFlash {
+  0% {
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes showerRing {
+  0% {
+    transform: translate(-50%, -50%) scale(0.2);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(6.5);
+    opacity: 0;
+  }
+}
+
+@keyframes showerRise {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(0.35);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  78% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate3d(var(--drift), -118vh, 0) rotate(var(--rot)) scale(var(--scale));
+    opacity: 0;
+  }
+}
+
+/* Responsive --------------------------------------------------------- */
+@media (max-width: 720px) {
+  .finale__lead {
+    font-size: 1.14rem;
+  }
+
+  .site-footer__inner {
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .site-footer__brand {
+    align-items: center;
+    text-align: center;
+  }
+}
+
+@media (max-width: 560px) {
+  .finale {
+    padding-top: 7.8rem;
+  }
+
+  .finale__heart-stage {
+    width: min(74vw, 330px);
+    font-size: clamp(98px, 26vw, 140px);
+  }
+
+  .finale__title {
+    font-size: clamp(2.08rem, 9.4vw, 2.9rem);
+    line-height: 1.07;
+  }
+
+  .finale__love {
+    font-size: clamp(2.3rem, 11vw, 3.3rem);
+  }
+
+  .finale__hug {
+    width: 100%;
+    max-width: 340px;
+    padding-inline: 1.4rem;
+  }
+
+  .finale__message-slot {
+    min-height: 96px;
+  }
+
+  .finale__message {
+    padding: 0.68rem 1.05rem;
+    border-radius: 18px;
+    font-size: 1.22rem;
+  }
+
+  .finale__actions {
+    margin-top: 1.5rem;
+  }
+}
+
+@media (max-width: 390px) {
+  .finale__heart-stage {
+    width: min(72vw, 290px);
+    font-size: 100px;
+  }
+
+  .finale__message {
+    font-size: 1.14rem;
+  }
+}
